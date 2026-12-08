@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Secret Santa 2026 — Wishlists, Time Poll &amp; Feedback</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif'],
+            pencil: ['Caveat', 'cursive'],
+          },
+          colors: {
+            spruce: {
+              950: '#0b1913',
+              900: '#10261d',
+              800: '#163527',
+              700: '#1e4a36',
+              600: '#15803d',
+              500: '#16a34a',
+              400: '#4ade80',
+            },
+            berry: {
+              700: '#b91c1c',
+              600: '#dc2626',
+              500: '#ef4444',
+              100: '#fee2e2',
+              50: '#fef2f2',
+            },
+            snow: {
+              50: '#ffffff',
+              100: '#fffdf9',
+              200: '#f5f1e8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #0b1913;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(220, 38, 38, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 8%, rgba(22, 163, 74, 0.18), transparent 42%);
+      background-attachment: fixed;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Classic red-and-white candy cane ribbon strip */
+    .candy-ribbon {
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626 0px,
+        #dc2626 12px,
+        #ffffff 12px,
+        #ffffff 22px,
+        #15803d 22px,
+        #15803d 26px,
+        #ffffff 26px,
+        #ffffff 36px
+      );
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Warm tactile holiday card (snow-white paper) */
+    .holiday-card {
+      background-color: #fffdf9;
+      color: #143322;
+      border: 2px solid #e7e0d2;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Festive red ribbon wrap accent on hero */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background-color: #10261d;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 44px;
+      width: 22px;
+      background: #dc2626;
+      border-left: 2px dashed rgba(255, 255, 255, 0.55);
+      border-right: 2px dashed rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .hero-ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 30px;
+      height: 16px;
+      background: #dc2626;
+      border-top: 2px dashed rgba(255, 255, 255, 0.5);
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+    }
+
+    .paper-input {
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5ce;
+      color: #143322;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .paper-input::placeholder {
+      color: #6b8073;
+    }
+
+    .paper-input:focus {
+      outline: none;
+      border-color: #15803d;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+
+    /* Handwritten pencil-scribble notepad styling */
+    .pencil-text {
+      font-family: 'Caveat', cursive;
+      color: #24332b;
+      letter-spacing: 0.01em;
+    }
+
+    .notepad-input {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      line-height: 2rem;
+      color: #24332b;
+      background-color: #fffef9;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(20, 51, 34, 0.11) 31px,
+        rgba(20, 51, 34, 0.11) 32px
+      );
+      background-attachment: local;
+      border: 1.5px solid #cbd5ce;
+      border-left: 3px solid rgba(220, 38, 38, 0.45);
+      padding: 6px 14px;
+    }
+
+    .notepad-input::placeholder {
+      color: #7c8f83;
+    }
+
+    .notepad-input:focus {
+      outline: none;
+      border-color: #15803d;
+      border-left-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+
+    .wishlist-notepad-sheet {
+      background-color: #fffef9;
+      border: 1.5px solid #e6dfd0;
+      border-left: 3px solid rgba(220, 38, 38, 0.45);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        rgba(20, 51, 34, 0.07) 35px,
+        rgba(20, 51, 34, 0.07) 36px
+      );
+    }
+
+    .btn-red {
+      background-color: #dc2626;
+      color: #ffffff;
+      border: 1.5px solid #b91c1c;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-red:hover {
+      background-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    .btn-red:active {
+      transform: translateY(0);
+    }
+
+    .btn-green {
+      background-color: #15803d;
+      color: #ffffff;
+      border: 1.5px solid #166534;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-green:hover {
+      background-color: #166534;
+      transform: translateY(-1px);
+    }
+
+    .tab-pill {
+      color: #d1fae5;
+      border-radius: 0.75rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-pill:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .tab-pill.active {
+      background-color: #fffdf9;
+      color: #143322;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .poll-bar-fill {
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      background: repeating-linear-gradient(
+        -45deg,
+        #16a34a 0px,
+        #16a34a 10px,
+        #15803d 10px,
+        #15803d 20px
+      );
+    }
+
+    .poll-bar-leading {
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626 0px,
+        #dc2626 10px,
+        #b91c1c 10px,
+        #b91c1c 20px
+      );
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .bulb-a { animation: twinkle 2.2s ease-in-out infinite; }
+    .bulb-b { animation: twinkle 2.6s ease-in-out 0.7s infinite; }
+    .bulb-c { animation: twinkle 2.0s ease-in-out 1.3s infinite; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim {
+      animation: toastIn 0.2s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-berry-600 selection:text-white">
+
+  <!-- Gentle Falling Snow (Always On) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Candy Cane Top Ribbon -->
+  <div class="candy-ribbon fixed top-0 left-0 right-0 z-40"></div>
+
+  <div class="app-shell pt-2 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-2 z-30 bg-spruce-950/92 backdrop-blur-sm border-b border-white/15">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-berry-600 border-2 border-white/80 flex items-center justify-center shrink-0 shadow">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+              <path d="M12 8v13"></path>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+            </svg>
+          </div>
+          <div class="truncate">
+            <span class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">Secret Santa</span>
+            <span class="hidden sm:inline-block ml-1.5 text-xs font-semibold text-spruce-400">2026</span>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Admin Button: Visible ONLY to kunj.s -->
+          <button id="open-host-btn" type="button" title="Admin Controls"
+            class="hidden h-9 px-3 rounded-lg border border-berry-500/70 bg-berry-600 text-white hover:bg-berry-700 transition items-center gap-1.5 text-xs font-semibold shadow-sm">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Admin</span>
+          </button>
+
+          <button id="user-pill-btn" type="button"
+            class="h-9 px-3 rounded-lg bg-snow-100 text-spruce-950 border border-white hover:bg-white transition flex items-center gap-2 text-xs font-semibold shadow-sm">
+            <span id="nav-user-dot" class="w-2.5 h-2.5 rounded-full bg-berry-600 border border-black/15 shrink-0"></span>
+            <span id="nav-user-name" class="max-w-[120px] truncate">Sign In</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-spruce-700"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6">
+
+      <!-- Cheerful Fairy Lights Garland -->
+      <div class="w-full overflow-hidden -mb-3 pointer-events-none select-none" aria-hidden="true">
+        <svg viewBox="0 0 900 38" class="w-full h-8 sm:h-9" preserveAspectRatio="none">
+          <path d="M0,6 Q112,28 225,8 T450,10 T675,8 T900,10" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+          <circle cx="60" cy="14" r="4.5" fill="#ef4444" class="bulb-a" />
+          <circle cx="145" cy="17" r="4.5" fill="#ffffff" class="bulb-b" />
+          <circle cx="225" cy="9" r="4.5" fill="#4ade80" class="bulb-c" />
+          <circle cx="310" cy="15" r="4.5" fill="#ef4444" class="bulb-b" />
+          <circle cx="395" cy="16" r="4.5" fill="#ffffff" class="bulb-a" />
+          <circle cx="480" cy="10" r="4.5" fill="#4ade80" class="bulb-b" />
+          <circle cx="565" cy="17" r="4.5" fill="#ef4444" class="bulb-c" />
+          <circle cx="650" cy="11" r="4.5" fill="#ffffff" class="bulb-a" />
+          <circle cx="740" cy="16" r="4.5" fill="#4ade80" class="bulb-c" />
+          <circle cx="835" cy="14" r="4.5" fill="#ef4444" class="bulb-b" />
+        </svg>
+      </div>
+
+      <!-- Happy Festive Hero Card with Red Ribbon & Bow -->
+      <section class="hero-banner rounded-2xl p-6 sm:p-8">
+        <div class="hero-ribbon-v" aria-hidden="true"></div>
+        <div class="hero-ribbon-h" aria-hidden="true"></div>
+
+        <!-- Crisp Red Satin Bow -->
+        <div class="absolute top-2.5 right-6 pointer-events-none" aria-hidden="true">
+          <svg width="60" height="46" viewBox="0 0 64 48" fill="none">
+            <path d="M32 22C23 9 9 8 7 18C5 26 20 29 32 24Z" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>
+            <path d="M32 22C41 9 55 8 57 18C59 26 44 29 32 24Z" fill="#ef4444" stroke="#ffffff" stroke-width="1.6"/>
+            <path d="M29 24L19 45L26 40L32 26Z" fill="#b91c1c" stroke="#ffffff" stroke-width="1.4"/>
+            <path d="M35 24L45 45L38 40L32 26Z" fill="#b91c1c" stroke="#ffffff" stroke-width="1.4"/>
+            <circle cx="32" cy="23" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-2xl pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-berry-700 text-xs font-bold tracking-wide uppercase shadow-sm">
+            <span>🎄</span>
+            <span>Ho Ho Ho · Office Gift Exchange</span>
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3 leading-tight">
+            Office <span class="text-spruce-400">Secret Santa</span>
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-white/85 leading-relaxed">
+            Drop your wishlist so your Santa nails the gift, vote on the best time for Dec 16, and share fun ideas for the party!
+          </p>
+
+          <!-- Compact Cheerful Summary Counters -->
+          <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-full bg-white/12 border border-white/20 text-white flex items-center gap-1.5">
+              <i data-lucide="gift" class="w-3.5 h-3.5 text-berry-500"></i>
+              <span><strong id="stat-wishlists">0</strong> Wishes</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-white/12 border border-white/20 text-white flex items-center gap-1.5">
+              <i data-lucide="calendar-check-2" class="w-3.5 h-3.5 text-spruce-400"></i>
+              <span><strong id="stat-votes">0</strong> / <span id="stat-capacity">20</span> Votes</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-white/12 border border-white/20 text-white flex items-center gap-1.5">
+              <i data-lucide="message-square-heart" class="w-3.5 h-3.5 text-berry-500"></i>
+              <span><strong id="stat-feedback">0</strong> Notes</span>
+            </span>
+            <span id="sync-status-badge" class="px-3 py-1.5 rounded-full bg-spruce-950/80 border border-white/15 text-spruce-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-spruce-400"></span>
+              <span id="sync-status-text">Connecting...</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs Bar -->
+      <nav class="bg-spruce-900/90 border border-white/15 rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto" aria-label="Primary sections">
+        <button type="button" data-tab="poll" class="tab-pill active px-4 py-2.5 text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-spruce-500"></i>
+          <span>1. Time Poll</span>
+          <span id="tab-badge-poll" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-spruce-700 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="wishlists" class="tab-pill px-4 py-2.5 text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="gift" class="w-4 h-4 text-berry-600"></i>
+          <span>2. Wishlists</span>
+          <span id="wishlists-lock-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Vote First</span>
+          <span id="tab-badge-wishlists" class="text-[11px] px-2 py-0.5 rounded-full bg-berry-100 text-berry-700 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="feedback" class="tab-pill px-4 py-2.5 text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-4 h-4 text-berry-600"></i>
+          <span>3. Feedback &amp; Ideas</span>
+          <span id="tab-badge-feedback" class="text-[11px] px-2 py-0.5 rounded-full bg-berry-100 text-berry-700 font-bold">0</span>
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 2: WISHLISTS ==================== -->
+      <section id="panel-wishlists" class="hidden space-y-6">
+        <!-- Vote-First Gate (shown until colleague votes in Time Poll) -->
+        <div id="wishlists-gate" class="hidden holiday-card rounded-2xl p-8 text-center max-w-lg mx-auto space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-berry-50 border border-berry-100 text-berry-600 flex items-center justify-center">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <h2 class="font-display text-xl font-bold text-spruce-800">Vote in the Time Poll First!</h2>
+          <p class="text-sm text-spruce-700/80">
+            Pick your preferred 16th December time slot first — once you vote, Wishlists unlock automatically.
+          </p>
+          <button id="go-to-poll-btn" type="button" class="btn-red px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2">
+            <span>Go to Time Poll</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="wishlists-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left: Add Wishlist Form -->
+          <div class="lg:col-span-5 holiday-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-dashed border-stone-300">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-berry-50 text-berry-600 flex items-center justify-center">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                </span>
+                <h2 class="font-display text-lg font-bold text-spruce-800">Add to Your Wishlist</h2>
+              </div>
+              <span class="text-xs font-semibold text-spruce-600" id="wishlist-form-user">Guest</span>
+            </div>
+
+            <form id="wishlist-form" class="space-y-3.5">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="wish-item" class="block text-xs font-semibold text-spruce-800">Scribble Your Wishlist (1 item per line) *</label>
+                  <span class="text-[11px] text-spruce-600 font-medium">Press Enter for more</span>
+                </div>
+                <textarea id="wish-item" rows="4" required maxlength="600" placeholder="1. Ceramic coffee mug&#10;2. Cozy desk lamp&#10;3. A mystery novel"
+                  class="notepad-input w-full rounded-xl resize-y"></textarea>
+              </div>
+
+              <div>
+                <label for="wish-category" class="block text-xs font-semibold text-spruce-800 mb-1">Category (optional)</label>
+                <input id="wish-category" type="text" maxlength="40" placeholder="e.g., Coffee, Books, Desk, Snacks..."
+                  class="paper-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+
+              <div>
+                <label for="wish-link" class="block text-xs font-semibold text-spruce-800 mb-1">Product Link (optional)</label>
+                <input id="wish-link" type="url" placeholder="https://..."
+                  class="paper-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+
+              <div>
+                <label for="wish-notes" class="block text-xs font-semibold text-spruce-800 mb-1">Colour, Size, or Hints (optional)</label>
+                <textarea id="wish-notes" rows="2" maxlength="220" placeholder="e.g., Love dark green or red; no nuts please!"
+                  class="paper-input w-full rounded-xl px-3.5 py-2 text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-red w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+                <span>Add to Wishlist</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Office Wishlists Board -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Search Bar -->
+            <div class="holiday-card rounded-xl p-3">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-spruce-700/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="wish-search" type="text" placeholder="Search colleague, category, or gift idea..."
+                  class="paper-input w-full rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm" />
+              </div>
+            </div>
+
+            <!-- Wishlists List -->
+            <div id="wishlists-container" class="space-y-3.5"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== TAB 1: TIME POLL ==================== -->
+      <section id="panel-poll" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left/Main: Poll Voting Card -->
+          <div class="lg:col-span-8 holiday-card rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-dashed border-stone-300">
+              <div>
+                <h2 class="font-display text-xl font-bold text-spruce-800 flex items-center gap-2">
+                  <i data-lucide="clock" class="w-5 h-5 text-berry-600"></i>
+                  <span>16th December — Pick a Time!</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-spruce-700/80 mt-1">
+                  Select all time slots that work for you on 16th December (multiple choices allowed), or propose another slot on the right.
+                </p>
+              </div>
+              <div class="text-right bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wide text-spruce-700 block">Turnout</span>
+                <span class="text-sm font-bold text-spruce-800"><span id="poll-votes-count">0</span> / <span id="poll-capacity-label">20</span> voted</span>
+              </div>
+            </div>
+
+            <!-- Turnout Bar -->
+            <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+              <div id="poll-turnout-bar" class="h-full poll-bar-fill rounded-full" style="width: 0%"></div>
+            </div>
+
+            <!-- Poll Options -->
+            <div id="poll-options-container" class="space-y-3"></div>
+          </div>
+
+          <!-- Right: Suggest a New Time Slot + Your Vote -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="holiday-card rounded-2xl p-5 space-y-3.5">
+              <h3 class="font-display text-base font-bold text-spruce-800 flex items-center gap-2">
+                <i data-lucide="calendar-plus" class="w-4 h-4 text-berry-600"></i>
+                <span>Propose a Slot</span>
+              </h3>
+              <p class="text-xs text-spruce-700/80">Prefer another time on 16th Dec? Propose a slot below and cast your vote for it.</p>
+              <form id="add-slot-form" class="space-y-3">
+                <div>
+                  <label for="slot-label" class="block text-xs font-semibold text-spruce-800 mb-1">Proposed Time Slot *</label>
+                  <input id="slot-label" type="text" required maxlength="60" placeholder="e.g., Wed, Dec 16 · 4:30 PM"
+                    class="paper-input w-full rounded-xl px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label for="slot-note" class="block text-xs font-semibold text-spruce-800 mb-1">Short Note (optional)</label>
+                  <input id="slot-note" type="text" maxlength="70" placeholder="e.g., Right after standup"
+                    class="paper-input w-full rounded-xl px-3 py-2 text-sm" />
+                </div>
+                <button type="submit" class="btn-green w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Add Slot &amp; Vote</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="holiday-card rounded-2xl p-5 space-y-2.5 border-l-4 border-l-berry-600">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-berry-700">Your Selected Slots</h3>
+              <div id="my-vote-summary" class="text-sm font-medium text-spruce-800">You haven't voted yet.</div>
+              <button id="poll-to-wishlists-btn" type="button" class="hidden btn-red w-full py-2 px-3 rounded-xl text-xs font-semibold items-center justify-center gap-1.5">
+                <span>Continue to Wishlists</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: FEEDBACK & IDEAS ==================== -->
+      <section id="panel-feedback" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left: Submit Feedback Form -->
+          <div class="lg:col-span-5 holiday-card rounded-2xl p-5 sm:p-6">
+            <h2 class="font-display text-lg font-bold text-spruce-800 flex items-center gap-2 pb-3 mb-4 border-b border-dashed border-stone-300">
+              <i data-lucide="message-square-plus" class="w-4 h-4 text-berry-600"></i>
+              <span>Share Feedback or Ideas</span>
+            </h2>
+            <form id="feedback-form" class="space-y-3.5">
+              <div>
+                <label for="fb-topic" class="block text-xs font-semibold text-spruce-800 mb-1">Topic</label>
+                <select id="fb-topic" class="paper-input w-full rounded-xl px-3 py-2.5 text-sm">
+                  <option value="Budget">Budget &amp; Rules</option>
+                  <option value="Food & Drinks">Food &amp; Drinks</option>
+                  <option value="Games & Fun">Games &amp; Fun</option>
+                  <option value="General">General Feedback</option>
+                </select>
+              </div>
+              <div>
+                <label for="fb-message" class="block text-xs font-semibold text-spruce-800 mb-1">Your Message *</label>
+                <textarea id="fb-message" rows="3" required maxlength="350" placeholder="Suggest a budget cap, snacks, games, or any feedback..."
+                  class="paper-input w-full rounded-xl px-3.5 py-2.5 text-sm resize-none"></textarea>
+              </div>
+              <label class="flex items-center gap-2.5 text-xs font-medium text-spruce-800 cursor-pointer select-none">
+                <input id="fb-anon" type="checkbox" class="rounded border-stone-400 text-berry-600 focus:ring-berry-500" />
+                <span>Post anonymously as <em>Anonymous Elf</em></span>
+              </label>
+              <button type="submit" class="btn-red w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Post Note</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Feedback Wall -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="font-display text-base font-bold text-white">Office Feedback Wall</h3>
+              <select id="fb-filter-topic" class="paper-input rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+                <option value="all">All Topics</option>
+                <option value="Budget">Budget &amp; Rules</option>
+                <option value="Food & Drinks">Food &amp; Drinks</option>
+                <option value="Games & Fun">Games &amp; Fun</option>
+                <option value="General">General Feedback</option>
+              </select>
+            </div>
+            <div id="feedback-container" class="space-y-3"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/15 py-5 mt-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/70">
+        <span>Office Secret Santa 2026 · Hosted on GitHub Pages</span>
+        <span class="font-medium text-spruce-400">Merry Christmas &amp; Happy Holidays! 🎁</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== SIGN-IN MODAL (FLOCK ID + NAME + FAVOURITE COLOUR) ==================== -->
+  <div id="signin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-spruce-950/85 backdrop-blur-sm">
+    <div class="holiday-card rounded-2xl max-w-md w-full overflow-hidden relative">
+      <div class="candy-ribbon"></div>
+
+      <div class="p-6 sm:p-7">
+        <div class="flex justify-center mb-3">
+          <div class="w-12 h-12 rounded-2xl bg-berry-600 text-white flex items-center justify-center shadow-md border-2 border-berry-100">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+              <path d="M12 8v13"></path>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="text-center mb-5">
+          <h2 class="font-display text-2xl font-bold text-spruce-800">Merry Secret Santa!</h2>
+          <p class="text-xs sm:text-sm text-spruce-700/80 mt-1">
+            Sign in anytime with your Flock ID and favourite colour — your name is loaded automatically.
+          </p>
+        </div>
+
+        <form id="signin-form" class="space-y-3.5">
+          <div>
+            <label for="signin-flock" class="block text-xs font-semibold text-spruce-800 mb-1">Flock ID *</label>
+            <input id="signin-flock" type="text" required maxlength="40" autocomplete="username" placeholder="e.g., kunj.s"
+              class="paper-input w-full rounded-xl px-4 py-2.5 text-sm" />
+          </div>
+
+          <div>
+            <label for="signin-color" class="block text-xs font-semibold text-spruce-800 mb-1">Favourite Colour (your secret password) *</label>
+            <input id="signin-color" type="text" required maxlength="30" placeholder="Type your favourite colour..."
+              class="paper-input w-full rounded-xl px-4 py-2.5 text-sm" />
+          </div>
+
+          <p id="signin-error" class="hidden text-xs font-semibold text-berry-700 bg-berry-50 border border-berry-100 rounded-lg px-3 py-2"></p>
+
+          <button type="submit" class="btn-red w-full py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+            <span>Enter Secret Santa</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT WISHLIST MODAL (OWNER OR ADMIN) ==================== -->
+  <div id="edit-wish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-spruce-950/85 backdrop-blur-sm">
+    <div class="holiday-card rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-dashed border-stone-300">
+        <h2 class="font-display text-lg font-bold text-spruce-800">Edit Wishlist Item</h2>
+        <button id="close-edit-wish-btn" type="button" class="p-1.5 rounded-lg text-spruce-700 hover:bg-stone-200 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="edit-wish-form" class="space-y-3.5">
+        <input id="edit-wish-id" type="hidden" />
+        <div>
+          <label for="edit-wish-item" class="block text-xs font-semibold text-spruce-800 mb-1">Gift Idea / Item Name *</label>
+          <input id="edit-wish-item" type="text" required maxlength="100" class="paper-input w-full rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="edit-wish-category" class="block text-xs font-semibold text-spruce-800 mb-1">Category (optional)</label>
+          <input id="edit-wish-category" type="text" maxlength="40" class="paper-input w-full rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="edit-wish-link" class="block text-xs font-semibold text-spruce-800 mb-1">Product Link (optional)</label>
+          <input id="edit-wish-link" type="url" class="paper-input w-full rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="edit-wish-notes" class="block text-xs font-semibold text-spruce-800 mb-1">Hints / Notes (optional)</label>
+          <textarea id="edit-wish-notes" rows="2" maxlength="220" class="paper-input w-full rounded-xl px-3.5 py-2 text-sm resize-none"></textarea>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="btn-green flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold">Save Changes</button>
+          <button id="cancel-edit-wish-btn" type="button" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-spruce-800 text-sm font-semibold hover:bg-stone-100">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL MODAL (ONLY FOR kunj.s) ==================== -->
+  <div id="host-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-spruce-950/85 backdrop-blur-sm">
+    <div class="holiday-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-dashed border-stone-300">
+        <h2 class="font-display text-lg font-bold text-spruce-800 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-berry-600"></i>
+          <span>Admin Panel (kunj.s)</span>
+        </h2>
+        <button id="close-host-btn" type="button" class="p-1.5 rounded-lg text-spruce-700 hover:bg-stone-200 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Accounts Manager -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-spruce-800">Manage Accounts (Flock IDs)</h3>
+          <span id="admin-accounts-count" class="text-xs font-semibold text-spruce-600">0 accounts</span>
+        </div>
+        <div id="admin-accounts-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Office Poll Capacity -->
+      <div class="space-y-2 pt-2 border-t border-stone-200">
+        <label for="host-capacity-input" class="block text-xs font-semibold text-spruce-800">Expected Office Headcount (Poll Capacity)</label>
+        <div class="flex gap-2">
+          <input id="host-capacity-input" type="number" min="2" max="500" value="20" class="paper-input w-28 rounded-xl px-3 py-2 text-sm" />
+          <button id="save-capacity-btn" type="button" class="btn-green px-4 py-2 rounded-xl text-xs font-semibold">Update</button>
+        </div>
+      </div>
+
+      <!-- Shared Database URL -->
+      <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-spruce-800">Firebase Realtime Database URL</span>
+          <span class="text-[11px] font-medium text-spruce-600">Live Multi-User Sync</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="host-sync-url" type="url" placeholder="https://your-app-default-rtdb.firebaseio.com"
+            class="paper-input flex-1 rounded-xl px-3 py-2 text-xs" />
+          <button id="save-sync-btn" type="button" class="btn-red px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap">Connect</button>
+        </div>
+      </div>
+
+      <!-- Backup & Reset Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button id="export-json-btn" type="button"
+          class="px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-spruce-800 hover:bg-stone-100 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Export JSON</span>
+        </button>
+        <label class="px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-spruce-800 hover:bg-stone-100 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>Import JSON</span>
+          <input id="import-json-input" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="clear-demo-btn" type="button"
+          class="px-3 py-2.5 rounded-xl border border-red-200 bg-red-50 text-berry-700 hover:bg-red-100 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>Clear All Data</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // HOST & ROSTER CONFIGURATION
+      // =========================================================================
+      const DEFAULT_FIREBASE_URL = 'https://secret-santa-8f83b-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const ADMIN_FLOCK_ID = 'kunj.s';
+
+      // Once you provide your office Flock ID list, we'll populate OFFICE_ROSTER
+      // and flip ENFORCE_ROSTER = true so only listed Flock IDs can sign in.
+      const ENFORCE_ROSTER = false;
+      const OFFICE_ROSTER = [
+        { flockId: 'kunj.s', name: 'Kunj' }
+      ];
+
+      const STORAGE_KEYS = {
+        USER: 'office_ss_2026_user_v3',
+        DATA: 'office_ss_2026_data_v4',
+        SYNC_URL: 'office_ss_2026_sync_url'
+      };
+
+      const COLOR_MAP = {
+        red: '#dc2626',
+        green: '#16a34a',
+        blue: '#2563eb',
+        yellow: '#eab308',
+        purple: '#9333ea',
+        pink: '#ec4899',
+        orange: '#f97316',
+        black: '#1f2937',
+        white: '#e5e7eb',
+        teal: '#0d9488',
+        gold: '#ca8a04'
+      };
+
+      const SEED_DATA = {
+        capacity: 20,
+        users: {},
+        wishlists: [],
+        pollOptions: [
+          { id: 'p-1', label: '16th December · 3:00 PM', note: '', voters: [] },
+          { id: 'p-2', label: '16th December · 5:00 PM', note: '', voters: [] },
+          { id: 'p-3', label: '16th December · 7:00 PM', note: '', voters: [] },
+          { id: 'p-4', label: '16th December · 9:00 PM', note: '', voters: [] }
+        ],
+        feedback: []
+      };
+
+      // Safe localStorage wrapper
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function normalizeFlockId(raw) {
+        return String(raw || '').trim().toLowerCase();
+      }
+
+      function firebaseKey(flockId) {
+        // Firebase keys cannot contain '.', '#', '$', '[', ']'
+        return normalizeFlockId(flockId).replace(/\./g, '__dot__').replace(/[#$\[\]\/]/g, '_');
+      }
+
+      function isAdminUser() {
+        return Boolean(currentUser && normalizeFlockId(currentUser.flockId) === ADMIN_FLOCK_ID);
+      }
+
+      function isCurrentUserRevoked() {
+        if (!currentUser || !currentUser.flockId) return false;
+        const rec = appData.users[firebaseKey(currentUser.flockId)];
+        return Boolean(rec && rec.revoked);
+      }
+
+      // App State
+      let currentUser = safeGet(STORAGE_KEYS.USER, null);
+      let appData = safeGet(STORAGE_KEYS.DATA, null);
+      if (!appData || !Array.isArray(appData.wishlists)) {
+        appData = JSON.parse(JSON.stringify(SEED_DATA));
+        safeSet(STORAGE_KEYS.DATA, appData);
+      }
+      if (!appData.users || typeof appData.users !== 'object') {
+        appData.users = {};
+      }
+
+      const savedSyncUrl = safeGet(STORAGE_KEYS.SYNC_URL, null);
+      let syncUrl = (savedSyncUrl && typeof savedSyncUrl === 'string' && savedSyncUrl.startsWith('https://')) ? savedSyncUrl : DEFAULT_FIREBASE_URL;
+      let syncPollTimer = null;
+      let isPushingSync = false;
+      let lastRemoteSnapshot = '';
+      let activeTab = 'poll';
+
+      // Helpers
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeUrl(url) {
+        if (!url) return '';
+        const trimmed = url.trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return '';
+      }
+
+      function resolveDotColor(colorName) {
+        const key = String(colorName || '').trim().toLowerCase();
+        return COLOR_MAP[key] || '#dc2626';
+      }
+
+      function showToast(msg, type) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const accent = type === 'error' ? 'bg-berry-600 text-white border-berry-700' : 'bg-snow-100 text-spruce-900 border-spruce-600/30';
+        el.className = `toast-anim pointer-events-auto px-4 py-2.5 rounded-xl border-2 ${accent} shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2`;
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : 'bg-spruce-500'}"></span><span>${escapeHtml(msg)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      function getTotalPollVotes() {
+        const unique = new Set();
+        appData.pollOptions.forEach(opt => {
+          (opt.voters || []).forEach(v => unique.add(String(v).toLowerCase()));
+        });
+        return unique.size;
+      }
+
+      function hasCurrentUserVoted() {
+        if (!currentUser || !currentUser.name) return false;
+        const nameLower = currentUser.name.toLowerCase();
+        return appData.pollOptions.some(opt =>
+          (opt.voters || []).some(v => v.toLowerCase() === nameLower)
+        );
+      }
+
+      function canAccessWishlists() {
+        return isAdminUser() || hasCurrentUserVoted();
+      }
+
+      // Live Firebase RTDB Sync
+      async function pullFromSync() {
+        if (isPushingSync || !syncUrl || !syncUrl.startsWith('https://')) return;
+        const endpoint = syncUrl.replace(/\/+$/, '') + '/secret_santa_dec16_2026.json';
+        try {
+          const res = await fetch(endpoint);
+          if (!res.ok) throw new Error('Sync fetch failed');
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.pollOptions)) {
+            const normalized = {
+              capacity: remote.capacity || 20,
+              users: remote.users && typeof remote.users === 'object' ? remote.users : {},
+              wishlists: Array.isArray(remote.wishlists) ? remote.wishlists : [],
+              pollOptions: remote.pollOptions.map(o => ({ ...o, voters: Array.isArray(o.voters) ? o.voters : [] })),
+              feedback: Array.isArray(remote.feedback) ? remote.feedback.map(f => ({ ...f, upvotes: Array.isArray(f.upvotes) ? f.upvotes : [] })) : []
+            };
+            const snap = JSON.stringify(normalized);
+            updateSyncBadge('Synced Live', true);
+            if (snap !== lastRemoteSnapshot) {
+              lastRemoteSnapshot = snap;
+              appData = normalized;
+              safeSet(STORAGE_KEYS.DATA, appData);
+              if (isCurrentUserRevoked()) {
+                currentUser = null;
+                safeSet(STORAGE_KEYS.USER, null);
+                showToast('Your account was revoked by the host.', 'error');
+                openSigninModal();
+              }
+              renderAll();
+            }
+          } else {
+            await pushToSync();
+          }
+        } catch (err) {
+          updateSyncBadge('Sync Offline (Local)', false);
+        }
+      }
+
+      async function pushToSync() {
+        safeSet(STORAGE_KEYS.DATA, appData);
+        if (!syncUrl || !syncUrl.startsWith('https://')) return;
+        const endpoint = syncUrl.replace(/\/+$/, '') + '/secret_santa_dec16_2026.json';
+        isPushingSync = true;
+        try {
+          const payload = JSON.stringify(appData);
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          if (!res.ok) throw new Error('Push failed');
+          lastRemoteSnapshot = payload;
+          updateSyncBadge('Synced Live', true);
+        } catch (err) {
+          updateSyncBadge('Sync Error (Saved Locally)', false);
+        } finally {
+          isPushingSync = false;
+        }
+      }
+
+      function startSyncPolling() {
+        if (syncPollTimer) {
+          clearInterval(syncPollTimer);
+          syncPollTimer = null;
+        }
+        if (syncUrl && syncUrl.startsWith('https://')) {
+          pullFromSync();
+          syncPollTimer = setInterval(pullFromSync, 5000);
+        }
+      }
+
+      function updateSyncBadge(text, ok) {
+        const badgeText = document.getElementById('sync-status-text');
+        if (badgeText) badgeText.textContent = text;
+        const badge = document.getElementById('sync-status-badge');
+        if (badge) {
+          badge.classList.toggle('text-spruce-400', ok);
+          badge.classList.toggle('text-white/75', !ok);
+        }
+      }
+
+      // Sign-In Modal Logic
+      function formatFallbackName(flockId) {
+        return normalizeFlockId(flockId)
+          .split(/[._-]+/)
+          .filter(Boolean)
+          .map(p => p.charAt(0).toUpperCase() + p.slice(1))
+          .join(' ');
+      }
+
+      function openSigninModal() {
+        const modal = document.getElementById('signin-modal');
+        const flockInput = document.getElementById('signin-flock');
+        const colorInput = document.getElementById('signin-color');
+        const errEl = document.getElementById('signin-error');
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+
+        if (currentUser) {
+          flockInput.value = currentUser.flockId || '';
+          colorInput.value = currentUser.favColor || '';
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => flockInput.focus(), 50);
+      }
+
+      function closeSigninModal() {
+        const modal = document.getElementById('signin-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function requireUser() {
+        if (!currentUser || !currentUser.flockId || isCurrentUserRevoked()) {
+          openSigninModal();
+          return false;
+        }
+        return true;
+      }
+
+      // Render Functions
+      function renderHeaderAndStats() {
+        const navName = document.getElementById('nav-user-name');
+        const navDot = document.getElementById('nav-user-dot');
+        const formUser = document.getElementById('wishlist-form-user');
+        const adminBtn = document.getElementById('open-host-btn');
+
+        if (currentUser && currentUser.name) {
+          navName.textContent = isAdminUser() ? `${currentUser.name} (Admin)` : currentUser.name;
+          navDot.style.backgroundColor = resolveDotColor(currentUser.favColor);
+          formUser.textContent = currentUser.name;
+        } else {
+          navName.textContent = 'Sign In';
+          navDot.style.backgroundColor = '#dc2626';
+          formUser.textContent = 'Sign in to post';
+        }
+
+        if (isAdminUser()) {
+          adminBtn.classList.remove('hidden');
+          adminBtn.classList.add('flex');
+        } else {
+          adminBtn.classList.add('hidden');
+          adminBtn.classList.remove('flex');
+        }
+
+        const totalWishlists = appData.wishlists.length;
+        const totalVotes = getTotalPollVotes();
+        const totalFeedback = appData.feedback.length;
+        const cap = appData.capacity || 20;
+
+        document.getElementById('stat-wishlists').textContent = totalWishlists;
+        document.getElementById('stat-votes').textContent = totalVotes;
+        document.getElementById('stat-capacity').textContent = cap;
+        document.getElementById('stat-feedback').textContent = totalFeedback;
+
+        document.getElementById('tab-badge-wishlists').textContent = totalWishlists;
+        document.getElementById('tab-badge-poll').textContent = totalVotes;
+        document.getElementById('tab-badge-feedback').textContent = totalFeedback;
+
+        document.getElementById('poll-votes-count').textContent = totalVotes;
+        document.getElementById('poll-capacity-label').textContent = cap;
+        const turnoutPct = cap > 0 ? Math.min(100, Math.round((totalVotes / cap) * 100)) : 0;
+        document.getElementById('poll-turnout-bar').style.width = `${turnoutPct}%`;
+
+        const unlocked = canAccessWishlists();
+        const lockBadge = document.getElementById('wishlists-lock-badge');
+        const gateEl = document.getElementById('wishlists-gate');
+        const contentEl = document.getElementById('wishlists-content');
+        if (lockBadge) lockBadge.classList.toggle('hidden', unlocked);
+        if (gateEl) gateEl.classList.toggle('hidden', unlocked);
+        if (contentEl) contentEl.classList.toggle('hidden', !unlocked);
+      }
+
+      function renderWishlists() {
+        const container = document.getElementById('wishlists-container');
+        const q = (document.getElementById('wish-search').value || '').trim().toLowerCase();
+        const admin = isAdminUser();
+
+        const filtered = appData.wishlists.filter(w => {
+          if (q) {
+            const hay = `${w.author} ${w.flockId || ''} ${w.item} ${w.category || ''} ${w.notes || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="holiday-card rounded-2xl p-8 text-center space-y-2">
+              <div class="w-10 h-10 mx-auto rounded-full bg-berry-50 border border-berry-100 flex items-center justify-center text-berry-600">
+                <i data-lucide="gift" class="w-5 h-5"></i>
+              </div>
+              <p class="text-sm font-bold text-spruce-800">No wishlists yet</p>
+              <p class="text-xs text-spruce-700/75">Add your first gift idea on the left!</p>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        const groups = {};
+        filtered.forEach(item => {
+          const key = item.flockId ? normalizeFlockId(item.flockId) : item.author.toLowerCase();
+          if (!groups[key]) groups[key] = { author: item.author, flockId: item.flockId || '', items: [] };
+          groups[key].items.push(item);
+        });
+
+        container.innerHTML = Object.values(groups).map(group => {
+          const isMe = currentUser && (
+            (group.flockId && normalizeFlockId(group.flockId) === normalizeFlockId(currentUser.flockId)) ||
+            group.author.toLowerCase() === currentUser.name.toLowerCase()
+          );
+          const canManage = isMe || admin;
+          const initials = group.author.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+          const userRecord = group.flockId ? appData.users[firebaseKey(group.flockId)] : null;
+          const avatarBg = userRecord ? resolveDotColor(userRecord.favColor) : '#15803d';
+
+          const itemsHtml = group.items.map((w, idx) => {
+            const safeLink = sanitizeUrl(w.link);
+            return `
+              <li class="py-2 px-3 flex items-start justify-between gap-3 border-b border-dashed border-stone-200/80 last:border-b-0">
+                <div class="space-y-0.5 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <span class="pencil-text text-xl sm:text-2xl font-bold text-berry-700/80 select-none">${idx + 1}.</span>
+                    <span class="pencil-text text-xl sm:text-2xl font-semibold break-words leading-snug">${escapeHtml(w.item)}</span>
+                    ${w.category ? `<span class="text-[11px] font-sans px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-spruce-700 font-semibold">${escapeHtml(w.category)}</span>` : ''}
+                  </div>
+                  ${w.notes ? `<p class="pencil-text text-lg text-spruce-800/80 pl-5 leading-snug">${escapeHtml(w.notes)}</p>` : ''}
+                  ${safeLink ? `
+                    <div class="pl-5 pt-0.5">
+                      <a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 text-xs font-sans font-semibold text-berry-600 hover:text-berry-700 underline underline-offset-2">
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                        <span>View Gift Link</span>
+                      </a>
+                    </div>
+                  ` : ''}
+                </div>
+                ${canManage ? `
+                  <div class="flex items-center gap-1 shrink-0 pt-1">
+                    <button type="button" data-edit-wish="${escapeHtml(w.id)}" title="Edit item"
+                      class="p-1.5 rounded-lg text-stone-400 hover:text-spruce-700 hover:bg-emerald-50 transition">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-delete-wish="${escapeHtml(w.id)}" title="Remove item"
+                      class="p-1.5 rounded-lg text-stone-400 hover:text-berry-600 hover:bg-berry-50 transition">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                ` : ''}
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <article class="holiday-card rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm" style="background-color: ${escapeHtml(avatarBg)}">
+                    ${escapeHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="pencil-text text-2xl font-bold text-spruce-900 flex items-center gap-2 truncate leading-none">
+                      <span>${escapeHtml(group.author)}'s List</span>
+                      ${isMe ? `<span class="font-sans text-[10px] px-2 py-0.5 rounded-full bg-berry-600 text-white font-bold">You</span>` : ''}
+                    </h3>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-spruce-700/75 shrink-0">${group.items.length} ${group.items.length === 1 ? 'wish' : 'wishes'}</span>
+              </div>
+              <ol class="wishlist-notepad-sheet rounded-xl py-1">
+                ${itemsHtml}
+              </ol>
+            </article>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      function renderPoll() {
+        const container = document.getElementById('poll-options-container');
+        const totalVotes = getTotalPollVotes();
+        const maxVotes = Math.max(0, ...appData.pollOptions.map(o => (o.voters || []).length));
+        const admin = isAdminUser();
+
+        let myVotedOptions = [];
+        if (currentUser) {
+          myVotedOptions = appData.pollOptions.filter(o =>
+            (o.voters || []).some(v => v.toLowerCase() === currentUser.name.toLowerCase())
+          );
+        }
+
+        const summaryEl = document.getElementById('my-vote-summary');
+        const nextBtn = document.getElementById('poll-to-wishlists-btn');
+        if (myVotedOptions.length > 0) {
+          summaryEl.innerHTML = `<ul class="space-y-1">${myVotedOptions.map(o => `<li class="text-spruce-800 font-bold">✓ ${escapeHtml(o.label)}</li>`).join('')}</ul>`;
+          if (nextBtn) { nextBtn.classList.remove('hidden'); nextBtn.classList.add('flex'); }
+        } else {
+          summaryEl.textContent = "You haven't voted yet. Pick one or more slots!";
+          if (nextBtn) { nextBtn.classList.add('hidden'); nextBtn.classList.remove('flex'); }
+        }
+
+        container.innerHTML = appData.pollOptions.map(opt => {
+          const voters = opt.voters || [];
+          const count = voters.length;
+          const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+          const isLeading = maxVotes > 0 && count === maxVotes;
+          const isVotedByMe = currentUser && voters.some(v => v.toLowerCase() === currentUser.name.toLowerCase());
+
+          const voterChips = voters.length > 0
+            ? voters.map(v => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-spruce-800 font-medium">${escapeHtml(v)}</span>`).join('')
+            : `<span class="text-[11px] text-stone-400 italic">No votes yet</span>`;
+
+          return `
+            <div class="rounded-xl p-4 border-2 transition ${isVotedByMe ? 'bg-emerald-50/75 border-spruce-500' : 'bg-white border-stone-200 hover:border-stone-300'}">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-2.5">
+                <div class="space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm sm:text-base font-bold text-spruce-900">${escapeHtml(opt.label)}</span>
+                    ${isLeading ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-berry-600 text-white font-bold">Leading</span>` : ''}
+                    ${isVotedByMe ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-spruce-600 text-white font-bold">Your Vote</span>` : ''}
+                  </div>
+                  ${opt.note ? `<p class="text-xs text-spruce-700/80">${escapeHtml(opt.note)}</p>` : ''}
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="text-right mr-1">
+                    <span class="text-sm font-bold text-spruce-900">${pct}%</span>
+                    <span class="text-xs text-stone-500 ml-1">(${count})</span>
+                  </div>
+                  <button type="button" data-vote-slot="${escapeHtml(opt.id)}"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${isVotedByMe ? 'btn-green' : 'btn-red'}">
+                    ${isVotedByMe ? 'Voted ✓' : 'Vote'}
+                  </button>
+                  ${admin ? `
+                    <button type="button" data-delete-slot="${escapeHtml(opt.id)}" title="Delete poll slot"
+                      class="p-1.5 rounded-lg text-stone-400 hover:text-berry-600 hover:bg-berry-50 transition">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden mb-2.5">
+                <div class="h-full ${isLeading ? 'poll-bar-leading' : 'poll-bar-fill'} rounded-full" style="width: ${pct}%"></div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${voterChips}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      function renderFeedback() {
+        const container = document.getElementById('feedback-container');
+        const topicFilter = document.getElementById('fb-filter-topic').value;
+        const admin = isAdminUser();
+
+        const list = appData.feedback.filter(f => topicFilter === 'all' || f.topic === topicFilter);
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="holiday-card rounded-2xl p-8 text-center space-y-1.5">
+              <p class="text-sm font-bold text-spruce-800">No feedback notes here yet</p>
+              <p class="text-xs text-spruce-700/75">Be the first to share a party idea or suggestion!</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map(fb => {
+          const upvotes = fb.upvotes || [];
+          const hasUpvoted = currentUser && upvotes.some(u => u.toLowerCase() === currentUser.name.toLowerCase());
+          const isMine = currentUser && (
+            (fb.flockId && normalizeFlockId(fb.flockId) === normalizeFlockId(currentUser.flockId)) ||
+            fb.author.toLowerCase() === currentUser.name.toLowerCase()
+          );
+
+          return `
+            <article class="holiday-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-spruce-900">${escapeHtml(fb.author)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-berry-50 border border-berry-100 text-berry-700 font-semibold">${escapeHtml(fb.topic)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-upvote-fb="${escapeHtml(fb.id)}"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition ${hasUpvoted
+                      ? 'bg-emerald-100 border-spruce-500 text-spruce-800'
+                      : 'bg-white border-stone-300 text-spruce-700 hover:bg-stone-100'}">
+                    <i data-lucide="thumbs-up" class="w-3 h-3"></i>
+                    <span>${upvotes.length}</span>
+                  </button>
+                  ${(isMine || admin) ? `
+                    <button type="button" data-delete-fb="${escapeHtml(fb.id)}" title="Delete note"
+                      class="p-1.5 rounded-lg text-stone-400 hover:text-berry-600 hover:bg-berry-50 transition">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+              <p class="text-sm text-spruce-900/90 leading-relaxed">${escapeHtml(fb.message)}</p>
+            </article>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      function renderAdminAccounts() {
+        const listEl = document.getElementById('admin-accounts-list');
+        const countEl = document.getElementById('admin-accounts-count');
+        if (!listEl || !countEl) return;
+
+        const entries = Object.entries(appData.users || {});
+        countEl.textContent = `${entries.length} ${entries.length === 1 ? 'account' : 'accounts'}`;
+
+        if (entries.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-stone-500 italic py-2">No accounts registered yet.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = entries.map(([key, acc]) => {
+          const isSelf = normalizeFlockId(acc.flockId) === ADMIN_FLOCK_ID;
+          const revoked = Boolean(acc.revoked);
+          return `
+            <div class="p-3 rounded-xl bg-white border ${revoked ? 'border-red-300 bg-red-50/40' : 'border-stone-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-spruce-900">${escapeHtml(acc.name)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-mono">${escapeHtml(acc.flockId || key)}</span>
+                  ${isSelf ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-berry-600 text-white font-bold">Admin</span>` : ''}
+                  ${revoked ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-100 text-berry-700 font-bold">Revoked</span>` : ''}
+                </div>
+                <p class="text-[11px] text-stone-500 mt-0.5">
+                  Password (colour): <strong>${acc.favColor ? escapeHtml(acc.favColor) : 'Reset — awaiting new colour'}</strong>
+                </p>
+              </div>
+              ${!isSelf ? `
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-admin-reset="${escapeHtml(key)}"
+                    class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-spruce-800 hover:bg-stone-100 text-[11px] font-semibold">
+                    Reset Colour
+                  </button>
+                  <button type="button" data-admin-revoke="${escapeHtml(key)}"
+                    class="px-2.5 py-1 rounded-lg border ${revoked ? 'border-emerald-300 bg-emerald-50 text-spruce-700' : 'border-amber-300 bg-amber-50 text-amber-800'} text-[11px] font-semibold">
+                    ${revoked ? 'Restore' : 'Revoke'}
+                  </button>
+                  <button type="button" data-admin-delete="${escapeHtml(key)}"
+                    class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 text-berry-700 hover:bg-red-100 text-[11px] font-semibold">
+                    Delete
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderHeaderAndStats();
+        renderWishlists();
+        renderPoll();
+        renderFeedback();
+        if (isAdminUser()) renderAdminAccounts();
+      }
+
+      // Tab Switching
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.getElementById('panel-wishlists').classList.toggle('hidden', tabName !== 'wishlists');
+        document.getElementById('panel-poll').classList.toggle('hidden', tabName !== 'poll');
+        document.getElementById('panel-feedback').classList.toggle('hidden', tabName !== 'feedback');
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('go-to-poll-btn').addEventListener('click', () => switchTab('poll'));
+      document.getElementById('poll-to-wishlists-btn').addEventListener('click', () => switchTab('wishlists'));
+
+      // Sign-In Form (Flock ID + Favourite Colour only; Name resolved from OFFICE_ROSTER)
+      document.getElementById('signin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const flockId = normalizeFlockId(document.getElementById('signin-flock').value);
+        const favColor = document.getElementById('signin-color').value.trim();
+        const errEl = document.getElementById('signin-error');
+
+        if (!flockId || !favColor) return;
+
+        const rosterMatch = OFFICE_ROSTER.find(r => normalizeFlockId(r.flockId) === flockId);
+        if (ENFORCE_ROSTER && !rosterMatch) {
+          errEl.textContent = `Flock ID "${flockId}" is not on the office Secret Santa list.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const key = firebaseKey(flockId);
+        const existing = appData.users[key];
+
+        if (existing && existing.revoked) {
+          errEl.textContent = `This account (${flockId}) has been revoked by the host.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        // Verify favourite colour password if already claimed (allows logging in multiple times from any device)
+        if (existing && existing.favColor && existing.favColor.toLowerCase() !== favColor.toLowerCase()) {
+          errEl.textContent = `That favourite colour doesn't match the one saved for ${existing.name}. Ask Kunj if you need a reset!`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        const displayName = rosterMatch ? rosterMatch.name : (existing ? existing.name : formatFallbackName(flockId));
+        appData.users[key] = {
+          flockId,
+          name: displayName,
+          favColor: favColor.toLowerCase(),
+          revoked: false
+        };
+        currentUser = { flockId, name: displayName, favColor: favColor.toLowerCase() };
+
+        safeSet(STORAGE_KEYS.USER, currentUser);
+        pushToSync();
+        closeSigninModal();
+        renderAll();
+        showToast(isAdminUser() ? `Welcome back, ${displayName} (Admin)!` : `Welcome, ${displayName}!`);
+      });
+
+      document.getElementById('user-pill-btn').addEventListener('click', openSigninModal);
+
+      // Wishlist Form (supports adding 1 or multiple items at once — one per line)
+      document.getElementById('wishlist-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireUser()) return;
+        const rawLines = document.getElementById('wish-item').value.split(/\r?\n/);
+        const items = rawLines
+          .map(line => line.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
+          .filter(Boolean);
+        const category = document.getElementById('wish-category').value.trim();
+        const link = document.getElementById('wish-link').value.trim();
+        const notes = document.getElementById('wish-notes').value.trim();
+        if (items.length === 0) return;
+
+        const now = Date.now();
+        // Add in reverse so line 1 appears first at the top
+        for (let i = items.length - 1; i >= 0; i--) {
+          appData.wishlists.unshift({
+            id: 'w-' + now + '-' + i,
+            flockId: currentUser.flockId,
+            author: currentUser.name,
+            item: items[i],
+            category,
+            link: items.length === 1 ? link : (i === 0 ? link : ''),
+            notes: items.length === 1 ? notes : (i === 0 ? notes : ''),
+            createdAt: new Date().toISOString()
+          });
+        }
+
+        document.getElementById('wishlist-form').reset();
+        pushToSync();
+        renderAll();
+        showToast(items.length === 1 ? 'Wishlist item added!' : `${items.length} wishlist items added!`);
+      });
+
+      document.getElementById('wish-search').addEventListener('input', renderWishlists);
+
+      // Edit & Delete Wishlist Delegation
+      const editWishModal = document.getElementById('edit-wish-modal');
+      function closeEditWishModal() {
+        editWishModal.classList.add('hidden');
+        editWishModal.classList.remove('flex');
+      }
+
+      document.getElementById('close-edit-wish-btn').addEventListener('click', closeEditWishModal);
+      document.getElementById('cancel-edit-wish-btn').addEventListener('click', closeEditWishModal);
+
+      document.getElementById('wishlists-container').addEventListener('click', e => {
+        const editBtn = e.target.closest('[data-edit-wish]');
+        if (editBtn) {
+          const w = appData.wishlists.find(item => item.id === editBtn.dataset.editWish);
+          if (!w) return;
+          document.getElementById('edit-wish-id').value = w.id;
+          document.getElementById('edit-wish-item').value = w.item || '';
+          document.getElementById('edit-wish-category').value = w.category || '';
+          document.getElementById('edit-wish-link').value = w.link || '';
+          document.getElementById('edit-wish-notes').value = w.notes || '';
+          editWishModal.classList.remove('hidden');
+          editWishModal.classList.add('flex');
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-wish]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteWish;
+          appData.wishlists = appData.wishlists.filter(w => w.id !== id);
+          pushToSync();
+          renderAll();
+          showToast('Wishlist item removed.');
+        }
+      });
+
+      document.getElementById('edit-wish-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('edit-wish-id').value;
+        const w = appData.wishlists.find(item => item.id === id);
+        if (!w) return;
+        w.item = document.getElementById('edit-wish-item').value.trim();
+        w.category = document.getElementById('edit-wish-category').value.trim();
+        w.link = document.getElementById('edit-wish-link').value.trim();
+        w.notes = document.getElementById('edit-wish-notes').value.trim();
+        closeEditWishModal();
+        pushToSync();
+        renderAll();
+        showToast('Wishlist item updated!');
+      });
+
+      // Poll Voting & Admin Delete Slot Delegation
+      document.getElementById('poll-options-container').addEventListener('click', e => {
+        const delSlotBtn = e.target.closest('[data-delete-slot]');
+        if (delSlotBtn && isAdminUser()) {
+          const slotId = delSlotBtn.dataset.deleteSlot;
+          appData.pollOptions = appData.pollOptions.filter(o => o.id !== slotId);
+          pushToSync();
+          renderAll();
+          showToast('Poll slot deleted.');
+          return;
+        }
+
+        const voteBtn = e.target.closest('[data-vote-slot]');
+        if (!voteBtn) return;
+        if (!requireUser()) return;
+        const slotId = voteBtn.dataset.voteSlot;
+        const nameLower = currentUser.name.toLowerCase();
+        const hadVotedBefore = hasCurrentUserVoted();
+
+        const target = appData.pollOptions.find(o => o.id === slotId);
+        if (!target) return;
+        target.voters = target.voters || [];
+        const alreadyOnThisSlot = target.voters.some(v => v.toLowerCase() === nameLower);
+
+        if (alreadyOnThisSlot) {
+          target.voters = target.voters.filter(v => v.toLowerCase() !== nameLower);
+          showToast('Slot vote removed.');
+        } else {
+          target.voters.push(currentUser.name);
+          if (!hadVotedBefore) {
+            showToast('Vote saved! Select more slots or open Wishlists 🎁');
+          } else {
+            showToast('Added your vote to this slot!');
+          }
+        }
+
+        pushToSync();
+        renderAll();
+      });
+
+      // Add New Poll Slot
+      document.getElementById('add-slot-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireUser()) return;
+        const label = document.getElementById('slot-label').value.trim();
+        const note = document.getElementById('slot-note').value.trim();
+        if (!label) return;
+
+        const hadVotedBefore = hasCurrentUserVoted();
+        appData.pollOptions.push({
+          id: 'p-' + Date.now(),
+          label,
+          note,
+          voters: [currentUser.name]
+        });
+        document.getElementById('add-slot-form').reset();
+        pushToSync();
+        renderAll();
+        if (!hadVotedBefore) {
+          showToast('Slot proposed & voted! Wishlists are now unlocked 🎁');
+        } else {
+          showToast('New time slot added with your vote!');
+        }
+      });
+
+      // Feedback Submit
+      document.getElementById('feedback-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireUser()) return;
+        const topic = document.getElementById('fb-topic').value;
+        const message = document.getElementById('fb-message').value.trim();
+        const isAnon = document.getElementById('fb-anon').checked;
+        if (!message) return;
+
+        appData.feedback.unshift({
+          id: 'f-' + Date.now(),
+          flockId: currentUser.flockId,
+          author: isAnon ? 'Anonymous Elf' : currentUser.name,
+          topic,
+          message,
+          upvotes: [],
+          createdAt: new Date().toISOString()
+        });
+
+        document.getElementById('feedback-form').reset();
+        pushToSync();
+        renderAll();
+        showToast('Feedback posted!');
+      });
+
+      document.getElementById('fb-filter-topic').addEventListener('change', renderFeedback);
+
+      // Feedback Upvote & Delete Delegation
+      document.getElementById('feedback-container').addEventListener('click', e => {
+        const upBtn = e.target.closest('[data-upvote-fb]');
+        if (upBtn) {
+          if (!requireUser()) return;
+          const id = upBtn.dataset.upvoteFb;
+          const fb = appData.feedback.find(f => f.id === id);
+          if (!fb) return;
+          fb.upvotes = fb.upvotes || [];
+          const nameLower = currentUser.name.toLowerCase();
+          if (fb.upvotes.some(u => u.toLowerCase() === nameLower)) {
+            fb.upvotes = fb.upvotes.filter(u => u.toLowerCase() !== nameLower);
+          } else {
+            fb.upvotes.push(currentUser.name);
+          }
+          pushToSync();
+          renderFeedback();
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-fb]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteFb;
+          appData.feedback = appData.feedback.filter(f => f.id !== id);
+          pushToSync();
+          renderAll();
+          showToast('Feedback note removed.');
+        }
+      });
+
+      // Admin Panel Modal Controls (Strictly for kunj.s)
+      const hostModal = document.getElementById('host-modal');
+      document.getElementById('open-host-btn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        document.getElementById('host-capacity-input').value = appData.capacity || 20;
+        document.getElementById('host-sync-url').value = syncUrl;
+        renderAdminAccounts();
+        hostModal.classList.remove('hidden');
+        hostModal.classList.add('flex');
+      });
+
+      document.getElementById('close-host-btn').addEventListener('click', () => {
+        hostModal.classList.add('hidden');
+        hostModal.classList.remove('flex');
+      });
+
+      hostModal.addEventListener('click', e => {
+        if (e.target === hostModal) {
+          hostModal.classList.add('hidden');
+          hostModal.classList.remove('flex');
+        }
+      });
+
+      // Admin Account Actions (Reset Colour / Revoke-Restore / Delete Account)
+      document.getElementById('admin-accounts-list').addEventListener('click', e => {
+        if (!isAdminUser()) return;
+
+        const resetBtn = e.target.closest('[data-admin-reset]');
+        if (resetBtn) {
+          const key = resetBtn.dataset.adminReset;
+          if (appData.users[key]) {
+            appData.users[key].favColor = '';
+            pushToSync();
+            renderAdminAccounts();
+            showToast(`Reset password colour for ${appData.users[key].name}.`);
+          }
+          return;
+        }
+
+        const revokeBtn = e.target.closest('[data-admin-revoke]');
+        if (revokeBtn) {
+          const key = revokeBtn.dataset.adminRevoke;
+          if (appData.users[key]) {
+            appData.users[key].revoked = !appData.users[key].revoked;
+            const status = appData.users[key].revoked ? 'revoked' : 'restored';
+            pushToSync();
+            renderAdminAccounts();
+            showToast(`Account for ${appData.users[key].name} ${status}.`);
+          }
+          return;
+        }
+
+        const deleteBtn = e.target.closest('[data-admin-delete]');
+        if (deleteBtn) {
+          const key = deleteBtn.dataset.adminDelete;
+          const acc = appData.users[key];
+          if (!acc) return;
+          const accNameLower = (acc.name || '').toLowerCase();
+          const accFlockLower = normalizeFlockId(acc.flockId);
+
+          delete appData.users[key];
+          appData.wishlists = appData.wishlists.filter(w =>
+            normalizeFlockId(w.flockId) !== accFlockLower && (w.author || '').toLowerCase() !== accNameLower
+          );
+          appData.pollOptions.forEach(o => {
+            o.voters = (o.voters || []).filter(v => v.toLowerCase() !== accNameLower);
+          });
+          appData.feedback = appData.feedback.filter(f => normalizeFlockId(f.flockId) !== accFlockLower);
+
+          pushToSync();
+          renderAll();
+          showToast(`Deleted account & entries for ${acc.name}.`);
+        }
+      });
+
+      document.getElementById('save-capacity-btn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const val = parseInt(document.getElementById('host-capacity-input').value, 10);
+        if (!val || val < 2) return;
+        appData.capacity = val;
+        pushToSync();
+        renderHeaderAndStats();
+        showToast(`Poll capacity set to ${val} people.`);
+      });
+
+      document.getElementById('save-sync-btn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const url = document.getElementById('host-sync-url').value.trim();
+        if (url && !url.startsWith('https://')) {
+          showToast('Please enter a valid https:// Firebase URL.', 'error');
+          return;
+        }
+        syncUrl = url;
+        safeSet(STORAGE_KEYS.SYNC_URL, syncUrl);
+        if (syncUrl) {
+          showToast('Connecting to Firebase...');
+          startSyncPolling();
+        } else {
+          if (syncPollTimer) { clearInterval(syncPollTimer); syncPollTimer = null; }
+          updateSyncBadge('Local Mode', false);
+          showToast('Switched back to Local Mode.');
+        }
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'secret-santa-2026-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded!');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', e => {
+        if (!isAdminUser()) return;
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed.wishlists) || !Array.isArray(parsed.pollOptions)) {
+              throw new Error('Invalid format');
+            }
+            appData = parsed;
+            if (!appData.users) appData.users = {};
+            pushToSync();
+            renderAll();
+            showToast('Data imported successfully!');
+          } catch (err) {
+            showToast('Could not parse JSON file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('clear-demo-btn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const adminKey = firebaseKey(ADMIN_FLOCK_ID);
+        const adminAcc = appData.users[adminKey];
+        appData.wishlists = [];
+        appData.feedback = [];
+        appData.users = adminAcc ? { [adminKey]: adminAcc } : {};
+        appData.pollOptions.forEach(o => { o.voters = []; });
+        pushToSync();
+        renderAll();
+        showToast('Cleared all entries (kept admin account).');
+      });
+
+      // ==================== SNOWFALL CANVAS (ALWAYS ON) ====================
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let flakes = [];
+      let snowAnimId = null;
+
+      function resizeSnow() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(90, Math.max(40, Math.floor(window.innerWidth / 17)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.4 + 1.0,
+          speedY: Math.random() * 0.9 + 0.4,
+          speedX: (Math.random() - 0.5) * 0.45,
+          opacity: Math.random() * 0.65 + 0.3
+        }));
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.y * 0.01) * 0.22;
+          if (f.y > canvas.height + 5) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 5) f.x = -5;
+          if (f.x < -5) f.x = canvas.width + 5;
+        }
+        snowAnimId = requestAnimationFrame(drawSnow);
+      }
+
+      window.addEventListener('resize', resizeSnow);
+
+      // Init
+      window.addEventListener('load', () => {
+        resizeSnow();
+        if (snowAnimId) cancelAnimationFrame(snowAnimId);
+        drawSnow();
+        lucide.createIcons();
+        renderAll();
+
+        if (syncUrl) {
+          startSyncPolling();
+        }
+        if (!currentUser || !currentUser.flockId || isCurrentUserRevoked()) {
+          openSigninModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
