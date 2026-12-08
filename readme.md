@@ -2,7 +2,7 @@
 
 A festive, lightweight web app for our office Secret Santa celebration—hosted on GitHub Pages with live multi-user sync via Firebase Realtime Database.
 
-**Live Site:** https://www.google.com/search?q=https://kunjshah24.github.io/Secret-Santa/
+**Live Site:** https://kunjshah24.github.io/Secret-Santa/
 
 ## Features
 
